@@ -129,3 +129,10 @@ jobs:
           publish_branch: gh-pages
           destination_dir: production
           keep_files: true
+      - name: Publish Production at Root
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site/production
+          publish_branch: gh-pages
+          keep_files: true
