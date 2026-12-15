@@ -104,35 +104,4 @@ jobs:
           destination_dir: staging
           keep_files: true
 
-  # 4. MANUAL PRODUCTION RELEASE
-  deploy-production:
-    name: Deploy Production
-    needs: deploy-staging
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: production
-      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/production/
-
-    steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: university-hub-site
-          path: site
-
-      - name: Deploy Production
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./site/production
-          publish_branch: gh-pages
-          destination_dir: production
-          keep_files: true
-      - name: Publish Production at Root
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./site/production
-          publish_branch: gh-pages
-          keep_files: true
+ 
