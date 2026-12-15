@@ -1,4 +1,5 @@
 
+
 name: University Hub - Progressive Release
 
 on:
@@ -8,17 +9,15 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-
-  # 1. BUILD ONCE
   build-site:
     name: Build and Test
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,11 +30,11 @@ jobs:
       - name: Validate Python
         run: python -m py_compile app.py
 
-      - name: Validate JSON files
+      - name: Validate JSON
         run: |
           python -c "import json, pathlib; [json.loads(p.read_text(encoding='utf-8-sig')) for p in pathlib.Path('data').glob('*.json')]; print('All JSON files are valid!')"
 
-      - name: Generate Review, Staging and Production
+      - name: Build all environments
         run: |
           mkdir -p site/review site/staging site/production
 
@@ -55,16 +54,13 @@ jobs:
           path: site/
           retention-days: 7
 
-  # 2. REVIEW ENVIRONMENT
   deploy-review:
     name: Deploy Review
     needs: build-site
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-
     steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: university-hub-site
           path: site
@@ -78,7 +74,6 @@ jobs:
           destination_dir: review/pr-${{ github.event.pull_request.number }}
           keep_files: true
 
-  # 3. AUTOMATIC STAGING DEPLOYMENT
   deploy-staging:
     name: Deploy Staging
     needs: build-site
@@ -86,11 +81,9 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: staging
-      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/staging/
-
+      url: https://nouhameddour.github.io/university-hub/staging/
     steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: university-hub-site
           path: site
@@ -104,4 +97,33 @@ jobs:
           destination_dir: staging
           keep_files: true
 
- 
+  deploy-production:
+    name: Deploy Production
+    needs: build-site
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://nouhameddour.github.io/university-hub/production/
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: university-hub-site
+          path: site
+
+      - name: Deploy Production
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site/production
+          publish_branch: gh-pages
+          destination_dir: production
+          keep_files: true
+
+      - name: Publish Production at Root
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site/production
+          publish_branch: gh-pages
+          keep_files: true
