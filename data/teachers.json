@@ -16,5 +16,12 @@
     "name": "Dr. Nadia",
     "speciality": "Database Systems",
     "email": "nadia@university.edu"
+  },
+  {
+    "id": 4,
+    "name": "Dr. sarah",
+    "speciality": "reseu",
+    "email": "sarah@university.edu"
   }
+
 ]
