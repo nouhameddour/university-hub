@@ -19,5 +19,12 @@
     "email": "yacine@gmail.com",
     "department": "Computer Science",
     "year": "Licence 3"
+  },
+  {
+    "id": 4,
+    "name": "Amine Boudiaf",
+    "email": "amine@gmail.com",
+    "department": "Computer Science",
+    "year": "Master 2"
   }
 ]
