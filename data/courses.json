@@ -16,5 +16,12 @@
     "name": "Database Systems",
     "teacher": "Dr. Nadia",
     "credits": 4
+  },
+  {
+    "id": 4,
+    "name": "ihm",
+    "teacher": "Dr. Kamir",
+    "credits": 6
   }
+
 ]
