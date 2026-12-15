@@ -99,8 +99,8 @@ jobs:
 
   deploy-production:
     name: Deploy Production
-    needs: build-site
-    if: github.event_name == 'workflow_dispatch'
+    needs: deploy-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: production
