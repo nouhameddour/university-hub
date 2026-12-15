@@ -1,0 +1,131 @@
+
+name: University Hub - Progressive Release
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+
+  # 1. BUILD ONCE
+  build-site:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate Python
+        run: python -m py_compile app.py
+
+      - name: Validate JSON files
+        run: |
+          python -c "import json, pathlib; [json.loads(p.read_text(encoding='utf-8-sig')) for p in pathlib.Path('data').glob('*.json')]; print('All JSON files are valid!')"
+
+      - name: Generate Review, Staging and Production
+        run: |
+          mkdir -p site/review site/staging site/production
+
+          python app.py --env review --sha "$GITHUB_SHA"
+          cp public/index.html site/review/index.html
+
+          python app.py --env staging --sha "$GITHUB_SHA"
+          cp public/index.html site/staging/index.html
+
+          python app.py --env production --sha "$GITHUB_SHA"
+          cp public/index.html site/production/index.html
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: university-hub-site
+          path: site/
+          retention-days: 7
+
+  # 2. REVIEW ENVIRONMENT
+  deploy-review:
+    name: Deploy Review
+    needs: build-site
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: university-hub-site
+          path: site
+
+      - name: Deploy Review
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site/review
+          publish_branch: gh-pages
+          destination_dir: review/pr-${{ github.event.pull_request.number }}
+          keep_files: true
+
+  # 3. AUTOMATIC STAGING DEPLOYMENT
+  deploy-staging:
+    name: Deploy Staging
+    needs: build-site
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/staging/
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: university-hub-site
+          path: site
+
+      - name: Deploy Staging
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site/staging
+          publish_branch: gh-pages
+          destination_dir: staging
+          keep_files: true
+
+  # 4. MANUAL PRODUCTION RELEASE
+  deploy-production:
+    name: Deploy Production
+    needs: deploy-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/production/
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: university-hub-site
+          path: site
+
+      - name: Deploy Production
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site/production
+          publish_branch: gh-pages
+          destination_dir: production
+          keep_files: true

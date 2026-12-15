@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Hub - local</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+header {
+    background: #172554;
+    color: white;
+    padding: 30px 7%;
+}
+header h1 { margin: 0; font-size: 30px; }
+header p { color: #bfdbfe; }
+.badge {
+    background: #059669;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+main { max-width: 1150px; margin: 30px auto; padding: 0 20px; }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+.stat, .section {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+.stat h2 { font-size: 32px; color: #2563eb; margin: 10px 0; }
+.section { margin-top: 25px; overflow-x: auto; }
+.section h2 { color: #172554; }
+table { width: 100%; border-collapse: collapse; min-width: 550px; }
+th, td { padding: 13px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background: #eff6ff; color: #1e40af; }
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+<header>
+    <span class="badge">Environment: LOCAL</span>
+    <h1>🎓 University Hub</h1>
+    <p>University Management Dashboard</p>
+</header>
+<main>
+    <div class="stats">
+        <div class="stat"><p>Total Students</p><h2>3</h2></div>
+        <div class="stat"><p>Total Courses</p><h2>3</h2></div>
+        <div class="stat"><p>Total Teachers</p><h2>3</h2></div>
+    </div>
+
+    <div class="section">
+        <h2>👨‍🎓 Students</h2>
+        <table>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Year</th></tr>
+            <tr><td>1</td><td>Ahmed Benali</td><td>ahmed@gmail.com</td><td>Computer Science</td><td>Master 2</td></tr><tr><td>2</td><td>Sara Mansouri</td><td>sara@gmail.com</td><td>Mathematics</td><td>Master 1</td></tr><tr><td>3</td><td>Yacine Haddad</td><td>yacine@gmail.com</td><td>Computer Science</td><td>Licence 3</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>📚 Courses</h2>
+        <table>
+            <tr><th>ID</th><th>Course</th><th>Teacher</th><th>Credits</th></tr>
+            <tr><td>1</td><td>Software Engineering</td><td>Dr. Karim</td><td>6</td></tr><tr><td>2</td><td>Artificial Intelligence</td><td>Dr. Amine</td><td>5</td></tr><tr><td>3</td><td>Database Systems</td><td>Dr. Nadia</td><td>4</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>👩‍🏫 Teachers</h2>
+        <table>
+            <tr><th>ID</th><th>Name</th><th>Speciality</th><th>Email</th></tr>
+            <tr><td>1</td><td>Dr. Karim</td><td>Software Engineering</td><td>karim@university.edu</td></tr><tr><td>2</td><td>Dr. Amine</td><td>Artificial Intelligence</td><td>amine@university.edu</td></tr><tr><td>3</td><td>Dr. Nadia</td><td>Database Systems</td><td>nadia@university.edu</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Release Information</h2>
+        <p><strong>App Version:</strong> 1.0.0</p>
+        <p><strong>Commit SHA:</strong> 0000000</p>
+        <p><strong>Generated At:</strong> 2026-12-15 08:02:37 UTC</p>
+    </div>
+</main>
+<footer>University Hub - Progressive Release Project</footer>
+</body>
+</html>

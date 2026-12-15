@@ -1,0 +1,23 @@
+﻿[
+  {
+    "id": 1,
+    "name": "Ahmed Benali",
+    "email": "ahmed@gmail.com",
+    "department": "Computer Science",
+    "year": "Master 2"
+  },
+  {
+    "id": 2,
+    "name": "Sara Mansouri",
+    "email": "sara@gmail.com",
+    "department": "Mathematics",
+    "year": "Master 1"
+  },
+  {
+    "id": 3,
+    "name": "Yacine Haddad",
+    "email": "yacine@gmail.com",
+    "department": "Computer Science",
+    "year": "Licence 3"
+  }
+]

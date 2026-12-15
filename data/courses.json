@@ -1,0 +1,20 @@
+﻿[
+  {
+    "id": 1,
+    "name": "Software Engineering",
+    "teacher": "Dr. Karim",
+    "credits": 6
+  },
+  {
+    "id": 2,
+    "name": "Artificial Intelligence",
+    "teacher": "Dr. Amine",
+    "credits": 5
+  },
+  {
+    "id": 3,
+    "name": "Database Systems",
+    "teacher": "Dr. Nadia",
+    "credits": 4
+  }
+]

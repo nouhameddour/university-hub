@@ -1,0 +1,20 @@
+﻿[
+  {
+    "id": 1,
+    "name": "Dr. Karim",
+    "speciality": "Software Engineering",
+    "email": "karim@university.edu"
+  },
+  {
+    "id": 2,
+    "name": "Dr. Amine",
+    "speciality": "Artificial Intelligence",
+    "email": "amine@university.edu"
+  },
+  {
+    "id": 3,
+    "name": "Dr. Nadia",
+    "speciality": "Database Systems",
+    "email": "nadia@university.edu"
+  }
+]
