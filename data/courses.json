@@ -22,6 +22,14 @@
     "name": "ihm",
     "teacher": "Dr. Kamir",
     "credits": 6
+  },
+  {
+    "id": 5,
+    "name": "RES",
+    "teacher": "Dr. Nadia",
+    "credits": 4
   }
+
+
 
 ]
